@@ -1,4 +1,4 @@
-# 🤖 NER + AI Text Generation
+# 🤖 NER + AI Text Generation: find names, ID numbers and phone numbers in Turkish text
 
 <p>
   <img src="https://github.com/yagmurtncr/Ner-Ai-Project/actions/workflows/ci.yml/badge.svg" alt="CI" />
@@ -16,6 +16,19 @@
 An advanced Turkish Named-Entity Recognition (NER) and AI-assisted sentence-generation
 platform. It combines a fine-tuned BERT model, entity-specific threshold optimization, a
 FastAPI web interface, OpenAI GPT integration, and comprehensive visualization tools.
+
+**English** · [Türkçe](README.tr.md)
+
+## What is this?
+
+Documents, emails and support tickets are full of personal details such as names, Turkish ID numbers (TC kimlik no) and phone numbers. Finding them by hand is slow, and missing one can be a privacy problem. This project trains a Turkish language model to spot these details automatically and shows them highlighted in a simple web page.
+
+- **Five kinds of details:** person, organisation, TC ID number, phone number and date.
+- **Smart training data:** GPT writes realistic Turkish example sentences, so no real personal data is needed for training.
+- **Tuned per type:** each kind of detail has its own confidence threshold, balancing "find everything" against "no false alarms".
+- **Easy to try:** one command starts the web page; Docker is supported.
+
+![Finding names, IDs and phone numbers in Turkish text](docs/images/how_it_works_en.svg)
 
 ---
 
@@ -53,6 +66,9 @@ capabilities.
 
 ## 🏗️ Architecture
 
+<details>
+<summary>Detailed architecture</summary>
+
 ```mermaid
 flowchart LR
     subgraph Data["Synthetic data generation"]
@@ -72,6 +88,8 @@ flowchart LR
     ENT --> UI["FastAPI web UI"]
     ENT --> VIZ["Visualizations (PR curves, confusion matrix)"]
 ```
+
+</details>
 
 ---
 
